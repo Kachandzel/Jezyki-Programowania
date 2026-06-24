@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MinimalRAG</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- abstrakcja: IChatClient + ChatMessage -->
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.6.0" />
+
+    <!-- vendor: OpenAI (oficjalny MS connector) -->
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.6.0" />
+
+    <!-- vendor: Ollama (lokalny; OllamaSharp implementuje IChatClient,
+         bo Microsoft.Extensions.AI.Ollama jest zdeprecjonowany) -->
+    <PackageReference Include="OllamaSharp" Version="5.4.25" />
+
+    <!-- vendor: Anthropic (community SDK; też daje IChatClient) -->
+    <PackageReference Include="Anthropic.SDK" Version="5.5.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- whatYouKnow.txt zawsze obok .exe -->
+    <None Update="whatYouKnow.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

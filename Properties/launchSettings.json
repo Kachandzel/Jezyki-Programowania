@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "minimalRAG": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "VENDOR": "anthropic",
+        "ANTHROPIC_API_KEY": "",
+        "ANTHROPIC_MODEL": "claude-opus-4-5"
+      }
+    }
+  }
+}
